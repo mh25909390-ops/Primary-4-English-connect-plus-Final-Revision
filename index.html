@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary 4 Connect Plus Final Revision Quiz | El Husseiny English</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #7c3aed;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #fdf4ff 100%);
+      color: var(--text);
+      padding: 20px 14px 60px;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .header {
+      background: linear-gradient(120deg, #1d4ed8, #7c3aed, #0284c7);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
+      margin-bottom: 22px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 16px; }
+
+    .brand img {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      background: #fff;
+    }
+
+    .brand h1 { margin: 0 0 4px; font-size: 1.45rem; }
+    .brand p { margin: 0; font-size: 0.96rem; opacity: 0.95; }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 16px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .student-bar {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .student-bar label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .student-bar input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 1rem;
+    }
+
+    .section {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
+      border: 2px solid var(--border);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.18rem;
+      color: #1e3a8a;
+      border-bottom: 2px dashed #dbeafe;
+      padding-bottom: 10px;
+    }
+
+    .word-bank {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e40af;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .text-box {
+      background: #faf5ff;
+      border-left: 5px solid var(--secondary);
+      border-radius: 12px;
+      padding: 16px;
+      line-height: 2;
+      font-size: 1.02rem;
+      margin-bottom: 14px;
+    }
+
+    .passage-box {
+      background: #f0fdf4;
+      border-left: 5px solid var(--success);
+      border-radius: 12px;
+      padding: 16px;
+      line-height: 1.85;
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    select.inline-select {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 2px solid #7c3aed;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin: 0 4px;
+    }
+
+    .q-item {
+      padding: 14px 16px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      background: #fafcff;
+    }
+
+    .q-stem { font-weight: 700; margin-bottom: 10px; font-size: 1.02rem; }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .q-input, .short-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #94a3b8;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    .note-box { background: #fffbeb; border: 1.5px solid #fcd34d; border-left: 5px solid #d97706; color: #78350f; border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; line-height: 1.8; }
+    .feedback { margin-top: 8px; font-size: 0.93rem; font-weight: 700; display: none; }
+    .correct-box { border-color: var(--success) !important; background: #f0fdf4 !important; }
+    .wrong-box { border-color: var(--danger) !important; background: #fef2f2 !important; }
+    .feedback.ok { color: var(--success); display: block; }
+    .feedback.bad { color: var(--danger); display: block; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-2px); }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-reset { background: #e2e8f0; color: #0f172a; }
+
+    .result-card {
+      display: none;
+      background: #fff;
+      border: 3px solid var(--primary);
+      border-radius: 22px;
+      padding: 24px;
+      margin-top: 24px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.15);
+    }
+
+    .score-big { font-size: 2.3rem; font-weight: 900; color: var(--primary); margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="mr-mohamed.png" alt="Mr. Mohamed Hussein" onerror="this.style.display='none'" />
+        <div>
+          <h1>Primary 4 — Connect Plus Final Revision</h1>
+          <p>El Husseiny English — Mr. Mohamed Hussein</p>
+        </div>
+      </div>
+      <div class="badge" id="totalBadge">30 Points<br />Auto-Grading</div>
+    </header>
+
+    <div class="student-bar">
+      <div>
+        <label for="studentName">Student Name / اسم الطالب</label>
+        <input id="studentName" type="text" placeholder="Enter your name" />
+      </div>
+      <div>
+        <label for="studentClass">Group / Class</label>
+        <input id="studentClass" type="text" placeholder="Primary 4" />
+      </div>
+    </div>
+
+    <!-- 1. Complete -->
+    <section class="section">
+      <h2 class="section-title">1. Read and complete the text with the words from the box.</h2>
+      <div class="word-bank">nests &nbsp;–&nbsp; seeds &nbsp;–&nbsp; feathers &nbsp;–&nbsp; safe</div>
+      <div class="text-box">
+        Birds are warm-blooded. They have [1]
+        <select class="inline-select" id="g1">
+          <option value="">-- choose --</option>
+          <option value="nests">nests</option>
+          <option value="seeds">seeds</option>
+          <option value="feathers">feathers</option>
+          <option value="safe">safe</option>
+        </select>
+        which help them to fly. They have beaks which they use to eat [2]
+        <select class="inline-select" id="g2">
+          <option value="">-- choose --</option>
+          <option value="nests">nests</option>
+          <option value="seeds">seeds</option>
+          <option value="feathers">feathers</option>
+          <option value="safe">safe</option>
+        </select>
+        , nuts and some even eat meat. They lay eggs in [3]
+        <select class="inline-select" id="g3">
+          <option value="">-- choose --</option>
+          <option value="nests">nests</option>
+          <option value="seeds">seeds</option>
+          <option value="feathers">feathers</option>
+          <option value="safe">safe</option>
+        </select>
+        made from sticks and leaves to keep their eggs [4]
+        <select class="inline-select" id="g4">
+          <option value="">-- choose --</option>
+          <option value="nests">nests</option>
+          <option value="seeds">seeds</option>
+          <option value="feathers">feathers</option>
+          <option value="safe">safe</option>
+        </select>
+        .
+        <div id="gFeedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- 2. Reading Comprehension -->
+    <section class="section">
+      <h2 class="section-title">2. Read the following text and answer the questions below.</h2>
+      <div class="passage-box">
+        Ahmed is a clever boy. He is interested in getting new information about the history of Egypt. Yesterday, he was reading a book about Ancient Egypt.
+        In the past, there were two separate areas in Egypt. Lower Egypt was in the north, where the Nile joins the sea. Upper Egypt was in the south, where the Nile flows through the deserts of Africa. In about 3200 BCE, one pharaoh, Mena joined these two parts to unite the country of Egypt. Egypt controlled the Nile as far as boats could sail on it, so it became very <u>powerful</u>.
+      </div>
+
+      <div class="q-item" id="q_p1">
+        <div class="q-stem">A.1. The underlined word "powerful" means:</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="p1" value="weak" /> weak</label>
+          <label class="opt-label"><input type="radio" name="p1" value="sick" /> sick</label>
+          <label class="opt-label"><input type="radio" name="p1" value="strong" /> strong</label>
+          <label class="opt-label"><input type="radio" name="p1" value="tired" /> tired</label>
+        </div>
+        <div class="feedback" id="fb_p1"></div>
+      </div>
+
+      <div class="q-item" id="q_p2">
+        <div class="q-stem">A.2. Boats could ... on the Nile of Egypt.</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="p2" value="unite" /> unite</label>
+          <label class="opt-label"><input type="radio" name="p2" value="miss" /> miss</label>
+          <label class="opt-label"><input type="radio" name="p2" value="control" /> control</label>
+          <label class="opt-label"><input type="radio" name="p2" value="sail" /> sail</label>
+        </div>
+        <div class="feedback" id="fb_p2"></div>
+      </div>
+
+      <div class="q-item" id="q_p3">
+        <div class="q-stem">B.3. What was Ahmed doing yesterday?</div>
+        <input type="text" class="short-input" id="p3" placeholder="Write your answer..." />
+        <div class="feedback" id="fb_p3"></div>
+      </div>
+
+      <div class="q-item" id="q_p4">
+        <div class="q-stem">B.4. What is Ahmed interested in?</div>
+        <input type="text" class="short-input" id="p4" placeholder="Write your answer..." />
+        <div class="feedback" id="fb_p4"></div>
+      </div>
+
+      <div class="q-item" id="q_p5">
+        <div class="q-stem">B.5. Who united the two parts of Egypt?</div>
+        <input type="text" class="short-input" id="p5" placeholder="Write your answer..." />
+        <div class="feedback" id="fb_p5"></div>
+      </div>
+    </section>
+
+    <!-- 3. The Reader -->
+    <section class="section">
+      <h2 class="section-title">3. The Reader</h2>
+
+      <div class="q-item" id="q_t1">
+        <div class="q-stem">A.1. Khayameya school is traveling all winter.</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="t1" value="T" /> True (T)</label>
+          <label class="opt-label"><input type="radio" name="t1" value="F" /> False (F)</label>
+        </div>
+        <div class="feedback" id="fb_t1"></div>
+      </div>
+
+      <div class="q-item" id="q_t2">
+        <div class="q-stem">A.2. Zeinab went to grandpa's house by bus.</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="t2" value="T" /> True (T)</label>
+          <label class="opt-label"><input type="radio" name="t2" value="F" /> False (F)</label>
+        </div>
+        <div class="feedback" id="fb_t2"></div>
+      </div>
+
+      <div class="q-item" id="q_t3">
+        <div class="q-stem">B.1. Grandpa is sad because he can't ... well.</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="t3" value="hear" /> hear</label>
+          <label class="opt-label"><input type="radio" name="t3" value="taste" /> taste</label>
+          <label class="opt-label"><input type="radio" name="t3" value="touch" /> touch</label>
+          <label class="opt-label"><input type="radio" name="t3" value="see" /> see</label>
+        </div>
+        <div class="feedback" id="fb_t3"></div>
+      </div>
+
+      <div class="q-item" id="q_t4">
+        <div class="q-stem">B.2. Zeinab invited her four ... to join and learn about Khayameya.</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="t4" value="cousins" /> cousins</label>
+          <label class="opt-label"><input type="radio" name="t4" value="friends" /> friends</label>
+          <label class="opt-label"><input type="radio" name="t4" value="brothers" /> brothers</label>
+          <label class="opt-label"><input type="radio" name="t4" value="sisters" /> sisters</label>
+        </div>
+        <div class="feedback" id="fb_t4"></div>
+      </div>
+    </section>
+
+    <!-- 4. Poetry -->
+    <section class="section">
+      <h2 class="section-title">4. Poetry: Circle the correct word.</h2>
+
+      <div class="q-item" id="q_po1">
+        <div class="q-stem">1. A rhyme happens when words have the same ... sound.</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="po1" value="ending" /> ending</label>
+          <label class="opt-label"><input type="radio" name="po1" value="beginning" /> beginning</label>
+          <label class="opt-label"><input type="radio" name="po1" value="middle" /> middle</label>
+          <label class="opt-label"><input type="radio" name="po1" value="second" /> second</label>
+        </div>
+        <div class="feedback" id="fb_po1"></div>
+      </div>
+
+      <div class="q-item" id="q_po2">
+        <div class="q-stem">2. Repetition means ...</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="po2" value="using a word or phrase again" /> using a word or phrase again</label>
+          <label class="opt-label"><input type="radio" name="po2" value="using words with the same ending sound" /> using words with the same ending sound</label>
+          <label class="opt-label"><input type="radio" name="po2" value="describing a picture" /> describing a picture</label>
+          <label class="opt-label"><input type="radio" name="po2" value="writing a poem" /> writing a poem</label>
+        </div>
+        <div class="feedback" id="fb_po2"></div>
+      </div>
+
+      <div class="q-item" id="q_po3">
+        <div class="q-stem">3. Imagery is language that helps readers ...</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="po3" value="count words" /> count words</label>
+          <label class="opt-label"><input type="radio" name="po3" value="find letters" /> find letters</label>
+          <label class="opt-label"><input type="radio" name="po3" value="imagine a picture" /> imagine a picture</label>
+          <label class="opt-label"><input type="radio" name="po3" value="name letters" /> name letters</label>
+        </div>
+        <div class="feedback" id="fb_po3"></div>
+      </div>
+
+      <div class="q-item" id="q_po4">
+        <div class="q-stem">4. The word "hurry" rhymes with ...</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="po4" value="shady" /> shady</label>
+          <label class="opt-label"><input type="radio" name="po4" value="furry" /> furry</label>
+          <label class="opt-label"><input type="radio" name="po4" value="butterfly" /> butterfly</label>
+          <label class="opt-label"><input type="radio" name="po4" value="happy" /> happy</label>
+        </div>
+        <div class="feedback" id="fb_po4"></div>
+      </div>
+    </section>
+
+    <!-- 5. Choose -->
+    <section class="section">
+      <h2 class="section-title">5. Choose the correct answer from a, b, c or d.</h2>
+
+      <div class="q-item" id="q_c1">
+        <div class="q-stem">1. Will you ... to university?</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="c1" value="goes" /> goes</label>
+          <label class="opt-label"><input type="radio" name="c1" value="to go" /> to go</label>
+          <label class="opt-label"><input type="radio" name="c1" value="go" /> go</label>
+          <label class="opt-label"><input type="radio" name="c1" value="going" /> going</label>
+        </div>
+        <div class="feedback" id="fb_c1"></div>
+      </div>
+
+      <div class="q-item" id="q_c2">
+        <div class="q-stem">2. Giraffes are ... animals in the world.</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="c2" value="tall" /> tall</label>
+          <label class="opt-label"><input type="radio" name="c2" value="the tallest" /> the tallest</label>
+          <label class="opt-label"><input type="radio" name="c2" value="as tall" /> as tall</label>
+          <label class="opt-label"><input type="radio" name="c2" value="taller" /> taller</label>
+        </div>
+        <div class="feedback" id="fb_c2"></div>
+      </div>
+
+      <div class="q-item" id="q_c3">
+        <div class="q-stem">3. Soha doesn't ... a car.</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="c3" value="has" /> has</label>
+          <label class="opt-label"><input type="radio" name="c3" value="have" /> have</label>
+          <label class="opt-label"><input type="radio" name="c3" value="do" /> do</label>
+          <label class="opt-label"><input type="radio" name="c3" value="is" /> is</label>
+        </div>
+        <div class="feedback" id="fb_c3"></div>
+      </div>
+
+      <div class="q-item" id="q_c4">
+        <div class="q-stem">4. I have a new dress. The new dress is ...</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="c4" value="ours" /> ours</label>
+          <label class="opt-label"><input type="radio" name="c4" value="mine" /> mine</label>
+          <label class="opt-label"><input type="radio" name="c4" value="theirs" /> theirs</label>
+          <label class="opt-label"><input type="radio" name="c4" value="my" /> my</label>
+        </div>
+        <div class="feedback" id="fb_c4"></div>
+      </div>
+    </section>
+
+    <!-- 6. Reorder -->
+    <section class="section">
+      <h2 class="section-title">6. Put the words in the correct order to make sentences.</h2>
+
+      <div class="q-item" id="q_o1">
+        <div class="q-stem">1. in Egypt - has - Folk - dancing - history - a long.</div>
+        <input type="text" class="q-input" id="o1" placeholder="Type the correct sentence..." />
+        <div class="feedback" id="fb_o1"></div>
+      </div>
+
+      <div class="q-item" id="q_o2">
+        <div class="q-stem">2. make - can - How - we - electricity?</div>
+        <input type="text" class="q-input" id="o2" placeholder="Type the correct question..." />
+        <div class="feedback" id="fb_o2"></div>
+      </div>
+    </section>
+
+    <!-- 7. Writing -->
+    <section class="section">
+      <h2 class="section-title">7. Write a paragraph of 3 – 4 sentences (about 20 words) about "Ancient Egypt" using the guiding words. <span style="font-size:0.9rem;color:#64748b;">(7 points)</span></h2>
+      <div class="word-bank" id="guidingBank"></div>
+      <div class="note-box">
+        <strong>Note:</strong> You must use <strong>at least three (3)</strong> of the guiding words in your paragraph.<br />
+        <span dir="rtl">ملحوظة: لازم تستخدم على الأقل <strong>ثلاث كلمات</strong> من الكلمات المساعدة (Guiding words).</span>
+      </div>
+      <div class="q-item" id="q_w1">
+        <textarea class="short-input" id="w1" rows="5" placeholder="Write your paragraph here..."></textarea>
+        <div class="feedback" id="fb_w1"></div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn-submit" onclick="gradeQuiz()">Submit &amp; Check Answers</button>
+      <button type="button" class="btn-reset" onclick="resetQuiz()">Reset Quiz</button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div id="resultTitle" style="font-size:1.25rem;font-weight:800;"></div>
+      <div class="score-big" id="scoreText"></div>
+      <div id="percentText" style="color:#475569;font-weight:700;"></div>
+    </div>
+  </div>
+
+  <script>
+    const normalize = (str) =>
+      str
+        .toLowerCase()
+        .replace(/[?.!,;:"'’‘`]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    // Guiding words for question 7 (edit here: label = shown to the student, re = how it is detected)
+    const guidingWords = [
+      { label: "Nile", re: /\bnile\b/ },
+      { label: "pharaoh", re: /\bpharaohs?\b/ },
+      { label: "pyramids", re: /\bpyramids?\b/ },
+      { label: "Upper Egypt", re: /\bupper egypt\b/ },
+      { label: "Lower Egypt", re: /\blower egypt\b/ }
+    ];
+    document.getElementById("guidingBank").innerHTML =
+      "Guiding words: &nbsp;" + guidingWords.map((g) => g.label).join(" &nbsp;–&nbsp; ");
+
+    function setFeedback(boxId, fbId, isCorrect, correctMsg) {
+      const box = document.getElementById(boxId);
+      const fb = document.getElementById(fbId);
+      if (!box || !fb) return;
+      box.classList.remove("correct-box", "wrong-box");
+      fb.classList.remove("ok", "bad");
+      if (isCorrect) {
+        box.classList.add("correct-box");
+        fb.classList.add("ok");
+        fb.textContent = "Correct!";
+      } else {
+        box.classList.add("wrong-box");
+        fb.classList.add("bad");
+        fb.textContent = "Model answer: " + correctMsg;
+      }
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      const total = 30; // 23 (questions 1-6) + 7 (question 7: writing)
+
+      // 1. Complete (4)
+      const gAns = { g1: "feathers", g2: "seeds", g3: "nests", g4: "safe" };
+      let gCorrect = 0;
+      Object.keys(gAns).forEach((id) => {
+        const el = document.getElementById(id);
+        const ok = el.value === gAns[id];
+        if (ok) { score++; gCorrect++; }
+        el.style.borderColor = ok ? "#16a34a" : "#dc2626";
+      });
+      const gFb = document.getElementById("gFeedback");
+      gFb.className = gCorrect === 4 ? "feedback ok" : "feedback bad";
+      gFb.textContent =
+        gCorrect === 4
+          ? "Complete: 4/4 Correct!"
+          : "Complete: " + gCorrect + "/4 — Answers: [1] feathers, [2] seeds, [3] nests, [4] safe.";
+
+      // MCQ & Reader T/F (14)
+      const mcq = {
+        p1: { ans: "strong", label: "strong" },
+        p2: { ans: "sail", label: "sail" },
+        t1: { ans: "F", label: "False (F)" },
+        t2: { ans: "F", label: "False (F)" },
+        t3: { ans: "see", label: "see" },
+        t4: { ans: "friends", label: "friends" },
+        po1: { ans: "ending", label: "ending" },
+        po2: { ans: "using a word or phrase again", label: "using a word or phrase again" },
+        po3: { ans: "imagine a picture", label: "imagine a picture" },
+        po4: { ans: "furry", label: "furry" },
+        c1: { ans: "go", label: "go" },
+        c2: { ans: "the tallest", label: "the tallest" },
+        c3: { ans: "have", label: "have" },
+        c4: { ans: "mine", label: "mine" }
+      };
+
+      Object.keys(mcq).forEach((name) => {
+        const chosen = document.querySelector(`input[name="${name}"]:checked`);
+        const ok = chosen && chosen.value === mcq[name].ans;
+        if (ok) score++;
+        setFeedback("q_" + name, "fb_" + name, ok, mcq[name].label);
+      });
+
+      // Reading short answers (3)
+      const p3Val = normalize(document.getElementById("p3").value);
+      const p3Ok = p3Val.includes("read") && (p3Val.includes("egypt") || p3Val.includes("book"));
+      if (p3Ok) score++;
+      setFeedback("q_p3", "fb_p3", p3Ok, "He was reading a book about Ancient Egypt.");
+
+      const p4Val = normalize(document.getElementById("p4").value);
+      const p4Ok = p4Val.includes("history") || p4Val.includes("information");
+      if (p4Ok) score++;
+      setFeedback("q_p4", "fb_p4", p4Ok, "He is interested in getting new information about the history of Egypt.");
+
+      const p5Val = normalize(document.getElementById("p5").value);
+      const p5Ok = p5Val.includes("mena");
+      if (p5Ok) score++;
+      setFeedback("q_p5", "fb_p5", p5Ok, "Pharaoh Mena.");
+
+      // Reorder (2)
+      const o1Val = normalize(document.getElementById("o1").value);
+      const o1Ok = o1Val === "folk dancing in egypt has a long history";
+      if (o1Ok) score++;
+      setFeedback("q_o1", "fb_o1", o1Ok, "Folk dancing in Egypt has a long history.");
+
+      const o2Val = normalize(document.getElementById("o2").value);
+      const o2Ok = o2Val === "how can we make electricity";
+      if (o2Ok) score++;
+      setFeedback("q_o2", "fb_o2", o2Ok, "How can we make electricity?");
+
+      // Question 7: paragraph (7 points) = guiding words (3) + sentences (2) + length (2)
+      const para = document.getElementById("w1").value.trim();
+      const paraNorm = normalize(para);
+      const used = guidingWords.filter((g) => g.re.test(paraNorm));
+      const gPts = Math.min(used.length, 3);
+      const sentences = para.split(/[.!?]+/).filter((x) => x.trim()).length;
+      const words = para ? para.split(/\s+/).filter((w) => /[a-z]/i.test(w)).length : 0;
+      const sPts = sentences >= 3 ? 2 : sentences === 2 ? 1 : 0;
+      const wPts = words >= 20 ? 2 : words >= 10 ? 1 : 0;
+      const wTotal = gPts + sPts + wPts;
+      score += wTotal;
+      const wBox = document.getElementById("q_w1");
+      const wFb = document.getElementById("fb_w1");
+      wBox.classList.remove("correct-box", "wrong-box");
+      wBox.classList.add(wTotal === 7 ? "correct-box" : "wrong-box");
+      wFb.className = "feedback " + (wTotal === 7 ? "ok" : "bad");
+      wFb.textContent =
+        "Paragraph: " + wTotal + "/7 — Guiding words used: " + used.length + " (need at least 3) → " + gPts + "/3" +
+        (used.length ? " [" + used.map((g) => g.label).join(", ") + "]" : "") +
+        " | Sentences: " + sentences + " (need 3–4) → " + sPts + "/2" +
+        " | Words: " + words + " (about 20) → " + wPts + "/2";
+
+      const name = document.getElementById("studentName").value.trim() || "Student";
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("resultTitle").textContent = `Result for ${name}`;
+      document.getElementById("scoreText").textContent = `${score} / ${total}`;
+      document.getElementById("percentText").textContent = `Score: ${pct}%`;
+      const card = document.getElementById("resultCard");
+      card.style.display = "block";
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll("select.inline-select").forEach((s) => {
+        s.value = "";
+        s.style.borderColor = "#7c3aed";
+      });
+      document.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = false));
+      document.querySelectorAll(".q-input, .short-input").forEach((i) => (i.value = ""));
+      document.querySelectorAll(".q-item").forEach((q) => q.classList.remove("correct-box", "wrong-box"));
+      document.querySelectorAll(".feedback").forEach((f) => {
+        f.className = "feedback";
+        f.textContent = "";
+      });
+      document.getElementById("resultCard").style.display = "none";
+    }
+  </script>
+</body>
+</html>
